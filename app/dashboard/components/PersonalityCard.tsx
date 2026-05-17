@@ -17,13 +17,13 @@ interface Track {
 }
 
 async function fetchTopArtists(timeRange: string) {
-  const res = await fetch(`/api/spotify/top/artists?time_range=${timeRange}`);
+  const res = await fetch(`/api/spotify/top/artists?time_range=${timeRange}`, { credentials: 'include' });
   if (!res.ok) throw new Error('Failed');
   return res.json();
 }
 
 async function fetchTopTracks(timeRange: string) {
-  const res = await fetch(`/api/spotify/top/tracks?time_range=${timeRange}`);
+  const res = await fetch(`/api/spotify/top/tracks?time_range=${timeRange}`, { credentials: 'include' });
   if (!res.ok) throw new Error('Failed');
   return res.json();
 }

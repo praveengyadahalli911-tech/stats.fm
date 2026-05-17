@@ -13,7 +13,7 @@ interface Props {
 }
 
 async function fetchGenres(timeRange: string) {
-  const res = await fetch(`/api/spotify/genre-analysis?time_range=${timeRange}`);
+  const res = await fetch(`/api/spotify/genre-analysis?time_range=${timeRange}`, { credentials: 'include' });
   if (!res.ok) throw new Error('Failed to fetch');
   return res.json();
 }

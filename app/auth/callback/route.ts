@@ -22,6 +22,7 @@ export async function GET(request: Request) {
     cookieStore.set('access_token', token.access_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
       path: '/',
       maxAge: token.expires_in || 3600,
     });
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
       cookieStore.set('refresh_token', token.refresh_token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
         path: '/',
         maxAge: 30 * 24 * 60 * 60,
       });

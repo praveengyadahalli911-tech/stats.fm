@@ -13,7 +13,7 @@ interface PlayedTrack {
 }
 
 async function fetchRecentlyPlayed() {
-  const res = await fetch('/api/spotify/recently-played');
+  const res = await fetch('/api/spotify/recently-played', { credentials: 'include' });
   if (!res.ok) throw new Error('Failed to fetch');
   return res.json();
 }

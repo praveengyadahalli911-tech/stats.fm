@@ -15,7 +15,7 @@ interface Props {
 }
 
 async function fetchTopArtists(timeRange: string) {
-  const res = await fetch(`/api/spotify/top/artists?time_range=${timeRange}`);
+  const res = await fetch(`/api/spotify/top/artists?time_range=${timeRange}`, { credentials: 'include' });
   if (!res.ok) throw new Error('Failed to fetch');
   return res.json();
 }
